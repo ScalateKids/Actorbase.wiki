@@ -15,6 +15,8 @@ As shown in the image, there is a part of the configuration dedicated to the dis
 
 ![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config.png)
 
+For _roles_ and _maximum-payloads-bytes_ is possible to use environment variables. 
+
 ### Security
 
 Actorbase supports also crypto communications.
