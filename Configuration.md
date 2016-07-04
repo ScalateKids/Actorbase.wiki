@@ -29,4 +29,12 @@ Actorbase was conceived and developed using SBT (Simple Building Tool) as buildi
 
 As shown in the image, there are some external libraries needed to build the system:
 
-* **Spray**: (_http://spray.io/_) An open source toolkit for building REST/HTTP-based integration layers on top of Scala and Akka; mainly used for the server component in order to expose communication API and to Marshall database contents.
+* **Spray**: (http://spray.io/) An open source toolkit for building REST/HTTP-based integration layers on top of Scala and Akka; mainly used for the server component in order to expose communication API and to Marshall database contents.
+
+* **scalaj-http**: (https://github.com/scalaj/scalaj-http) A fairly simple http library for Scala, used in the driver component in order to establish a communication with the REST API server;
+
+* **json4s**: (http://json4s.org/) Used in the driver component to expose a pretty formatted JSON (JavaScript Object Notation) version of the data retrieved from the server
+
+* **scala-bcrypt**: (https://github.com/t3hnar/scala-bcrypt) Scala version of the encryption library Bcrypt, used on the server side to store hashes of sensitive data;
+
+* **Akka**: (http://akka.io/) A toolkit and runtime environment to build highly concurrent, distributed, and resilient message-driven applications on the JVM; it is the core of the system and it is used in the server-side component.
