@@ -15,7 +15,7 @@ As shown in the image, there is a part of the configuration dedicated to the dis
 
 ![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config.png)
 
-For _roles_, _message-frame-size_, _send-buffer-size_, _receive-buffer-size_ and _maximum-payloads-bytes_ is possible to use environment variables. 
+For _roles_, _message-frame-size_, _send-buffer-size_, _receive-buffer-size_ and _maximum-payloads-bytes_ is possible to use environment variables just by setting them in the node where the server has been started. 
 
 ### Security
 
