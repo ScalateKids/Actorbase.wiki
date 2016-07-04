@@ -1,5 +1,15 @@
 # Actorbase
 
+## General structure
+
+As previously stated, Actorbase is an application conceived to be used in a distributed fashion, balancing load
+between multiple nodes as shown below:
+
+![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/ClusterP.png)
+
+
+For every incoming connection a dedicated actor, named clientactor, is spawned; it is responsible for all incoming requests from the client that is connected, and his main role is to forward these requests directly to the mainG actorsG equally distributed across the nodes of a clusterG using cluster-sharding extension of Akka library. In this way, with mainG actorsG breeding their own hierarchy of subordinates, all incoming data is spread across the cluster network.
+
 ## Installation 
 
 ### Minimum requirements
