@@ -17,7 +17,7 @@ The system is basically constituted of two JAR (Java Archive) shipped with all d
 * run actorbase.jar in a shell;
 * run actorbasecli.jar in a second shell.
 
-That’s really all for a basic usage, and the procedure is the same for Windows 10, Ubuntu 14.04 LTS, OSX - El
-Capitan and following versions, though it’s possible to give Actorbase a custom configuration by running:
+That’s really all for a basic usage, and the procedure is the same for _Windows 10, Ubuntu 14.04 LTS, OSX - El
+Capitan_ and following versions, though it’s possible to give Actorbase a custom configuration by running:
 
 ![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-BuildBin.png)
