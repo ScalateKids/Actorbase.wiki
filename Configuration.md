@@ -9,4 +9,4 @@ In addition to the standard configuration provided for akka applications, there 
 
 The _–config=path/to/config.cfg_ is optional.
 
-As shown in the image, there is a part of the configuration dedicated to the distribution of the load between multiple nodes in a clusterG , Actobase is in fact a scale-outG oriented system, and it is possible to set all clusterG configurations offered by Akka library.
+As shown in the image, there is a part of the configuration dedicated to the distribution of the load between multiple nodes in a cluster, Actobase is in fact a scale-out oriented system, and it is possible to set all cluster configurations offered by Akka library.
