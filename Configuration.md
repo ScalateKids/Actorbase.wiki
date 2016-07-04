@@ -10,3 +10,16 @@ In addition to the standard configuration provided for akka applications, there 
 The _–config=path/to/config.cfg_ is optional.
 
 As shown in the image, there is a part of the configuration dedicated to the distribution of the load between multiple nodes in a cluster, Actobase is in fact a scale-out oriented system, and it is possible to set all cluster configurations offered by Akka library.
+
+### Default configuration sample
+
+![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config.png)
+
+### Security
+
+Actorbase supports also crypto communications.
+
+![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config2.png)
+
+
+
