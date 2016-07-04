@@ -1,4 +1,4 @@
-# Actorbase Usage
+# Actorbase
 
 ## Installation 
 
