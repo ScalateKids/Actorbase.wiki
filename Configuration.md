@@ -21,5 +21,12 @@ Actorbase supports also crypto communications.
 
 ![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config2.png)
 
+### Building from sources
 
+Actorbase was conceived and developed using SBT (Simple Building Tool) as building and dependencies man- ager tool making the compilation and building from sources extremely easy to achieve just by adding a build.sbt file inside a Maven-like folder tree:
 
+![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-FromSourceSbt.png)
+
+As shown in the image, there are some external libraries needed to build the system:
+
+* **Spray**: (_http://spray.io/_) An open source toolkit for building REST/HTTP-based integration layers on top of Scala and Akka; mainly used for the server component in order to expose communication API and to Marshall database contents.
