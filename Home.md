@@ -28,9 +28,12 @@ The system is basically constituted of two JAR (Java Archive) shipped with all d
 * run actorbasecli.jar in a second shell.
 
 That’s really all for a basic usage, and the procedure is the same for _Windows 10, Ubuntu 14.04 LTS, OSX - El
-Capitan_ and following versions, though it’s possible to give Actorbase a custom configuration by running:
+Capitan_ and following versions:
 
-![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-BuildBin.png)
+```sh
+$ sbt assembly
+$ ./target/scala-2.11/actorbase.jar
+```
 
 Once the fat-jar is generated, it is really easy to run an instance of Actorbase on every node of the cluster,
 giving a custom (optionally) configuration file:
