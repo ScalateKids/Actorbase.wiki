@@ -169,7 +169,36 @@ akka.log-dead-letters=off
 
 Actorbase was conceived and developed using SBT (Simple Building Tool) as building and dependencies man- ager tool making the compilation and building from sources extremely easy to achieve just by adding a build.sbt file inside a Maven-like folder tree:
 
-![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-FromSourceSbt.png)
+```scala
+name := "actorbase"
+
+version := "1.0"
+
+scalaVersion := "2.11.8"
+
+organization := "com.actorbase"
+
+libraryDependencies ++= Seq(
+  "com.typesafe.akka" %% "akka-actor" % "2.4.6",
+  "com.typesafe.akka" %% "akka-testkit" % "2.4.6",
+  "com.typesafe.akka" %% "akka-cluster-sharding" % "2.4.6",
+  "com.typesafe.akka" %% "akka-cluster-tools" % "2.4.6",
+  "com.typesafe.akka" % "akka-cluster-metrics_2.11" % "2.4.6",
+  "com.typesafe.akka" %% "akka-slf4j" % "2.4.6",
+  "com.typesafe" % "config" % "1.2.1",
+  "org.scalatest" % "scalatest_2.11" % "2.2.6" % "test",
+  "io.spray" %% "spray-can" % "1.3.3",
+  "io.spray" %% "spray-routing" % "1.3.3",
+  "io.spray" %% "spray-json" % "1.3.2",
+  "org.mindrot" % "jbcrypt" % "0.3m",
+  "com.github.t3hnar" % "scala-bcrypt_2.10" % "2.6",
+  "com.github.romix.akka" %% "akka-kryo-serialization" % "0.4.1",
+  "org.apache.maven.plugins" % "maven-shade-plugin" % "2.4.3",
+  "ch.qos.logback" % "logback-classic" % "1.1.3"
+)
+
+javaOptions ++= Seq("-Xmx2048m")
+```
 
 As shown in the image, there are some external libraries needed to build the system:
 
