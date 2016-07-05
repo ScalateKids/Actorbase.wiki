@@ -32,6 +32,11 @@ Capitan_ and following versions, though it’s possible to give Actorbase a cust
 
 ![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-BuildBin.png)
 
+Once the fat-jar is generated, it is really easy to run an instance of Actorbase on every node of the cluster,
+giving a custom (optionally) configuration file:
+```sh
+$ java -Dconfig.file=/dir/dir/reference.conf -jar actorbase.jar
+```
 ## Default Users
 
 When Actorbase is launched for the first time it creates two default users:
