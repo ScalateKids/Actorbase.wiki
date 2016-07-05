@@ -5,7 +5,58 @@
 Being an akka based application, it is possible to customize and tweak all aspects of the actor model engine by providing a custom application.conf, as explained at reference.conf.
 In addition to the standard configuration provided for akka applications, there are some attributes specific of Actorbase:
 
-![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Actorbase-Config.png)
+```scala
+// storekeeper actors configuration
+storekeepers {
+  role = ""                // Optional: set role for storekeepers
+  max-instances = 100000   // max instance inside the cluster
+  instances-per-node = 20  // max instance per node, define storekeepers per collection
+  size = 256               // number of keys stored per storekeeper
+  save-method = "snapshot" // save method, can be 'snapshot' or 'onchange'
+  snapshot-conf {             // snapshot configuration, mandatory for 'snapshot' save-method
+    first-snapshot-after = 20 // ignored with 'onchange' policy
+    snapshot-every = 50       // sets how many seconds between every save
+  }
+}
+
+// storage configuration
+persistence {
+  save-folder = "actorbasedata/"      // folder where all data will be saved
+  encryption-algorithm = "AES"        // encryption algorithm
+  encryption-key = "hsujHu6UshHJslkV" // AES encryption key
+}
+
+name = actorbase  // actorsystem name
+name = ${?NAME}   // Optional: env variable for actorsystem name
+
+listen-on = "127.0.0.1"   // address listening for connections
+listen-on = ${?LISTEN_ON} // Optional: env variable for listen address
+
+exposed-port = 9999             // port open to connections
+exposed-port = ${?EXPOSED_PORT} // Optional: env variable for port
+
+seed-host = "127.0.0.1"   // base seed-node
+seed-host = ${?SEED_HOST} // Optional: env variable for base seed-node
+
+seed-port = 2500          // base seed-port
+seed-port = ${?SEED_PORT} // Optional: env variable for base seed-port
+
+shard-number = 40               //shard number for cluster sharding, rule of thumb: number of nodes x 10
+shard-number = ${?SHARD_NUMBER} //Optional: env variable for shard number
+
+// akka.cluster.use-dispatcher = cluster-dispatcher // cluster dispatcher, can be used to tune akka based
+                                                    // on the system running the application
+// cluster-dispatcher {
+//  type = "Dispatcher"
+//  executor = "fork-join-executor"
+//  fork-join-executor {
+//    parallelism-min = 2
+//    parallelism-factor = 1.0
+//    parallelism-max = 4
+//  }
+//   throughput = 100
+//}
+```
 
 The _–config=path/to/config.cfg_ is optional.
 
