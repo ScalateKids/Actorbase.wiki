@@ -64,7 +64,77 @@ As shown in the image, there is a part of the configuration dedicated to the dis
 
 ### Default configuration sample
 
-![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config.png)
+```scala
+akka {
+
+  loggers = ["akka.event.slf4j.Slf4jLogger"]
+  loglevel = "INFO"
+
+  extensions = [
+    "com.romix.akka.serialization.kryo.KryoSerializationExtension$",
+    "akka.cluster.metrics.ClusterMetricsExtension",
+    "akka.cluster.pubsub.DistributedPubSub"]
+
+  actor {
+
+    provider = "akka.cluster.ClusterActorRefProvider"
+
+    default-mailbox {
+      mailbox-type = "akka.dispatch.UnboundedControlAwareMailbox"
+    }
+ 
+    cluster {
+      auto-down-unreachable-after = off
+      roles = [master]
+      roles = ${?ROLES}
+      min-nr-of-members = 1
+      seed-nodes = [
+        "akka.tcp://"${name}"@"${seed-host}":2500"]
+
+    sharding {
+      remember-entities = on
+    }
+
+    failure-detector {
+      threshold = 12.0
+      acceptable-heartbeat-pause = 25s
+      heartbeat-interval = 5s
+      heartbeat-request {
+        expected-response-after = 20s
+      }
+    }
+  }
+
+  remote {
+    log-remote-lifecycle-events = off
+    maximum-payload-bytes = 100000000 bytes
+    maximum-payload-bytes = ${?MAXIMUM_PAYLOAD_BYTES}
+
+    netty.tcp {
+      log-remote-lifecycle-events = off
+      hostname = "127.0.0.1"
+      port = ${seed-port}
+
+      message-frame-size =  100000000b
+      # message-frame-size = ${?MAXIMUM_PAYLOAD_BYTES}b
+
+      send-buffer-size =  100000000b
+      # send-buffer-size = ${?MAXIMUM_PAYLOAD_BYTES}b
+
+      receive-buffer-size =  100000000b
+      # receive-buffer-size =  ${?MAXIMUM_PAYLOAD_BYTES}b
+
+      maximum-frame-size = 100000000b
+      # maximum-frame-size =  ${?MAXIMUM_PAYLOAD_BYTES}b
+    }
+
+    transport-failure-detector {
+      heartbeat-interval = 30 s
+      acceptable-heartbeat-pause = 12 s
+    }
+  }
+}
+```
 
 For _roles_, _message-frame-size_, _send-buffer-size_, _receive-buffer-size_ and _maximum-payloads-bytes_ is possible to use environment variables just by setting them in the node where the server has been started. 
 
@@ -72,7 +142,28 @@ For _roles_, _message-frame-size_, _send-buffer-size_, _receive-buffer-size_ and
 
 Actorbase supports also crypto communications.
 
-![](https://github.com/ScalateKids/Actorbase-Documents/blob/master/img/RQ/DevManual/Default-Config2.png)
+```scala
+spray {
+  io {
+    read-buffer-size="4kspspray.io.tcp.keep-alive=1"
+  }
+  can {
+    server {
+      ssl-encryption = off
+    }
+  }
+}
+
+ssl {
+  certificate-file = "cert/actorbase.com.jks"
+  certificate-password = "vhjMYi9NRV"
+}
+
+akka.cluster.metrics.enabled=off
+akka.persistence.journal.plugin = "akka.persistence.journal.inmem"
+akka.persistence.snapshot-store.plugin = "akka.persistence.snapshot-store.local"
+akka.log-dead-letters=off
+```
 
 ### Building from sources
 
