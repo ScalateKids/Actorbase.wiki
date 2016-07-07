@@ -47,3 +47,9 @@ When Actorbase is launched for the first time it creates two default users:
 * anonymous: this user is the default non-admin user. Everything that has been done by an anonymous user will not be persisted.
 
 Both of these users will be created with the default password "Actorb4se". It is recommended for the admin to change his password after the first login.
+
+## Booting Actorbase
+
+To successfully boot Actorbase you need to choose one of the two following procedures:
+* start up the first seed node registered in the configuration file first;
+* set up the minimum number of nodes required to the actual number of nodes that you will be using.
