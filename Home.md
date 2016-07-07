@@ -43,8 +43,8 @@ $ java -Dconfig.file=/dir/dir/reference.conf -jar actorbase.jar
 ## Default Users
 
 When Actorbase is launched for the first time it creates two default users:
-* admin: this user has admin privileges, he can add and remove users, reset the password of an user to "Actorb4se" and he is the only one who has access to all of the collections of the database;
-* anonymous: this user is the default non-admin user. Everything that has been done by an anonymous user will not be persisted.
+* **admin:** this user has admin privileges, he can add and remove users, reset the password of an user to "Actorb4se" and he is the only one who has access to all of the collections of the database;
+* **anonymous:** this user is the default non-admin user. Everything that has been done by an anonymous user will not be persisted.
 
 Both of these users will be created with the default password "Actorb4se". It is recommended for the admin to change his password after the first login.
 
