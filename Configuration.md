@@ -167,7 +167,7 @@ akka.log-dead-letters=off
 
 ### Building from sources
 
-Actorbase was conceived and developed using SBT (Simple Building Tool) as building and dependencies man- ager tool making the compilation and building from sources extremely easy to achieve just by adding a build.sbt file inside a Maven-like folder tree:
+Actorbase was conceived and developed using SBT (Simple Building Tool) as building and dependencies manager tool making the compilation and building from sources extremely easy to achieve just by adding a build.sbt file inside a Maven-like folder tree:
 
 ```scala
 name := "actorbase"
